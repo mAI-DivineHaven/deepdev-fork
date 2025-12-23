@@ -1,57 +1,98 @@
-APPENDIX: AI-Agentic Development Protocol (AADP)
+# AI‑Agentic Development Protocol (AADP) ✅
 
-1. Objective
+> An operational governance framework to reduce risk from agentic AI in software development. Focus: preserve human understanding, minimize accidental complexity, and enforce reproducible, auditable workflows.
 
-To mitigate the risks associated with the Infinite Software Crisis, this project adheres to a strict governance framework for AI-assisted and agentic development. We distinguish between "mechanical code generation" and "architectural understanding."
+---
 
-2. Core Governance Principles
+## Table of contents
+1. [Objective](#objective) ✳️  
+2. [Definitions](#definitions) 📚  
+3. [Core Governance Principles](#core-governance-principles) 🔧  
+   - [Simplicity Mandate](#simplicity-mandate) ⚖️  
+   - [Essential vs. Accidental Complexity](#essential-vs-accidental-complexity) 🔍  
+4. [Three‑Phase Execution Standard](#three-phase-execution-standard) 🔁  
+5. [The Earner’s Clause](#the-earners-clause) 🧭  
+6. [Technical‑Debt Monitoring](#technical-debt-monitoring) 📈
 
-2.1 The Simplicity Mandate
+---
 
-Simple over Easy: We define "Simple" as the objective lack of entanglement in code. We define "Easy" as the proximity of a solution (e.g., copy-pasting or one-shot AI generation).
+## Objective
+To mitigate risks associated with the “Infinite Software Crisis”, the AADP enforces a strict governance framework for AI‑assisted and agentic development. The protocol distinguishes mechanical code generation from human architectural understanding, and ensures humans retain authority over core logic.
 
-Protocol: Any AI-generated solution that solves a problem by adding "magic" abstractions or tight coupling must be refactored for simplicity before merging.
+---
 
-2.2 Essential vs. Accidental Complexity
+## Definitions
+- **Context Compression** — The practice of creating compact, human‑readable maps of system context so understanding remains faster than generation.  
+- **Logic Trace / Hand‑Migration** — A manual re‑implementation or walk‑through by a human to verify hidden invariants and edge cases.  
+- **Simplicity Audit** — A review focused on decoupling and reducing entanglement introduced by AI‑generated code.
 
-Essential Complexity: The inherent difficulty of our project's logic (e.g., smart contract invariants, consensus rules).
+---
 
-Accidental Complexity: The mechanical overhead (boilerplate, syntax, configuration).
+## Core Governance Principles
 
-Rule: AI is permitted to handle accidental complexity. Humans must maintain absolute sovereignty over essential complexity.
+### Simplicity Mandate ⚖️
+- Principle: Prefer **Simple** (low entanglement, clear boundaries) over **Easy** (quick copy/paste or one‑shot AI output).  
+- Rule: Any AI‑generated solution that resolves a problem by introducing “magic” abstractions or tight coupling **must be refactored for simplicity** before merging.  
+- Practice: Include a small, targeted test and a short rationale in the PR describing how the simplification reduces entanglement.
 
-3. The Three-Phase Execution Standard
+> **Note:** "Simple" is judged by objective code entanglement and maintainability metrics, not by immediate developer convenience.
 
-All core development cycles must utilize the "Context Compression" method to ensure understanding remains faster than generation.
+---
 
-Phase
+### Essential vs. Accidental Complexity 🔍
+- **Essential complexity:** The domain‑specific, unavoidable difficulty (e.g., smart contract invariants, consensus rules).  
+- **Accidental complexity:** Mechanical overhead (boilerplate, configuration, incidental patterns).  
+- Rule: AI may address accidental complexity, but **humans retain exclusive sovereignty** over essential complexity and design decisions.
 
-Responsibility
+---
 
-Output
+## Three‑Phase Execution Standard 🔁
+All core development cycles must follow the Three‑Phase Execution Standard and use **Context Compression** to keep human understanding ahead of generation speed.
 
-I. Research
+| Phase | Responsibility | Output |
+|---|---:|---|
+| I — Research | AI + Human | **Context Map** & **Dependency Graph** |
+| II — Planning | **Human (solely)** | Implementation spec (function signatures, data flows) |
+| III — Implementation | AI (agentic) | Validated, modular code blocks (with tests and review notes) |
 
-AI + Human
+- Humans must author Phase II (Planning) entirely — this ensures the intended architecture is explicit and auditable.  
+- Phase III outputs must include short, human‑readable validation notes describing verification steps performed.
 
-Context Map & Dependency Graph
+---
 
-II. Planning
+## The Earner’s Clause 🧭
+No mission‑critical module may be deployed if it was produced solely via black‑box, agentic workflows.
 
-Human (Solely)
+**Requirements:**
+- Lead developer must perform a manual **Logic Trace** of at least one sub‑component (re‑implement or deeply inspect behavior).  
+- Document the Logic Trace in the PR: what was re‑implemented, key findings, and whether any hidden invariants or edge cases were discovered.
 
-Implementation Spec (Function Signatures & Data Flow)
+**Purpose:** detect and address pattern‑matching blind spots of AI models.
 
-III. Implementation
+---
 
-AI (Agentic)
+## Technical‑Debt Monitoring 📈
+AI tends to replicate existing patterns — including technical debt.
 
-Validated, Modular Code Blocks
+**Policy:**
+- For every **1,000 lines of AI‑generated code**, trigger a **Simplicity Audit**.  
+- A Simplicity Audit checklist should include:
+  - Identify coupling hotspots
+  - Verify separation of concerns
+  - Review test coverage for edge cases
+  - Measure and reduce cyclomatic complexity where feasible
 
-4. The "Earner’s Clause"
+**Outcome:** attach audit results to the corresponding PR or tech‑debt tracking issue.
 
-No mission-critical module shall be deployed if it was generated purely via "black-box" agentic workflows. Lead developers must perform a manual "Logic Trace" or "Hand-Migration" of at least one sub-component to ensure the discovery of hidden invariants and edge cases that AI pattern-matching might ignore.
+---
 
-5. Technical Debt Monitoring
+## Summary: Short Checklist ✅
+- Use **Context Compression** at the start of every core cycle.  
+- Humans write the **Plan (Phase II)**.  
+- Enforce **Simplicity Mandate** on all AI outputs.  
+- Perform a **Logic Trace** on mission‑critical, agent‑produced code.  
+- Run a **Simplicity Audit** every 1,000 AI‑generated lines.
 
-We acknowledge that AI tends to preserve existing technical debt as "patterns." Consequently, every 1,000 lines of AI-generated code must trigger a "Simplicity Audit" to decouple intertwined components.
+---
+
+*Document created/updated by the AADP editorial process.*
